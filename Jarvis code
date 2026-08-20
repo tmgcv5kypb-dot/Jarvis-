@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JarvisOS">
+<meta name="theme-color" content="#007AFF">
+<title>JarvisOS</title>
+<style>
+:root{--b:#007AFF;--d:#0A2540}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif}
+body{background:linear-gradient(170deg,#F5F9FF,#EAF2FB 45%,#D2E3FF);color:#1D1D1F;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,122,255,.15);padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;letter-spacing:1px;color:var(--d)}.logo span{color:var(--b)}
+nav a{font-size:.78rem;text-decoration:none;color:#3A3A3C;background:rgba(0,122,255,.08);padding:6px 11px;border-radius:100px;margin-left:5px}
+.hero{text-align:center;padding:44px 20px 20px}
+h1{font-size:clamp(2.2rem,10vw,3.6rem);letter-spacing:-2px;background:linear-gradient(135deg,#007AFF,#42A5F5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#5A6A7A;font-size:.95rem;margin-top:8px}
+.orb{width:130px;height:130px;margin:24px auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6AB7FF,#007AFF 60%,#003A7A);box-shadow:0 0 50px rgba(0,122,255,.4);animation:f 4s ease-in-out infinite}
+@keyframes f{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 70px}
+input,button,textarea{font-size:16px}
+#ask{width:100%;max-width:560px;padding:15px 20px;border-radius:100px;border:1.5px solid rgba(0,122,255,.25);background:rgba(255,255,255,.85);outline:none;box-shadow:0 8px 24px rgba(0,122,255,.09)}
+#ask:focus{box-shadow:0 0 0 3px rgba(0,122,255,.18)}
+#bubble{display:none;max-width:560px;margin:14px auto 0;text-align:left;background:#fff;border-left:4px solid var(--b);border-radius:14px;padding:13px 16px;font-size:.9rem;line-height:1.45;box-shadow:0 6px 20px rgba(10,37,64,.08)}
+.btn{background:var(--b);color:#fff;border:0;padding:13px 26px;border-radius:100px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(0,122,255,.3);margin-top:16px}
+sec,section{display:block;margin-top:52px}
+h2{font-size:1.05rem;color:var(--d);letter-spacing:.5px}h2 em{font-style:normal;color:var(--b)}
+.note{color:#5A6A7A;font-size:.85rem;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);border-top:3px solid var(--b);border-radius:20px;padding:18px;box-shadow:0 6px 24px rgba(10,37,64,.06)}
+.card h4{color:var(--d);font-size:.95rem;margin-bottom:5px}
+.card p{color:#3A3A3C;font-size:.87rem;line-height:1.4;word-break:break-word}
+.tag{display:inline-block;margin-top:8px;font-size:.66rem;text-transform:uppercase;letter-spacing:.5px;color:var(--b);background:rgba(0,122,255,.1);padding:3px 9px;border-radius:100px}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.s{border:0;background:rgba(0,122,255,.1);color:var(--b);padding:8px 14px;border-radius:100px;font-weight:600;font-size:.78rem;cursor:pointer;min-height:36px}
+.s.red{background:#ffeceb;color:#d32f2f}
+.tick{font-weight:800;font-size:1.15rem;color:var(--d)}
+.px{font-size:1.4rem;font-weight:700;color:#2E8B57;margin-top:2px}
+.chg{font-size:.8rem;color:#777}
+.bar{height:9px;background:rgba(0,122,255,.1);border-radius:100px;overflow:hidden;margin-top:9px}
+.fill{height:100%;background:linear-gradient(90deg,#007AFF,#42A5F5);border-radius:100px}
+.fld{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,122,255,.2);margin-bottom:8px;outline:none;background:#fff}
+.go{width:100%;background:var(--b);color:#fff;border:0;padding:13px;border-radius:12px;font-weight:600;cursor:pointer}
+.warn{background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.25);border-radius:14px;padding:15px;margin-top:16px;font-size:.85rem;color:#003A7A;line-height:1.45}
+.vid{position:relative;padding-bottom:56.25%;border-radius:16px;overflow:hidden;border:1px solid rgba(0,122,255,.15)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.notes{background:rgba(0,122,255,.06);border:1px dashed rgba(0,122,255,.3);border-radius:12px;padding:10px;font-size:.85rem;min-height:46px;outline:none;margin-top:8px}
+#ov{position:fixed;inset:0;z-index:99;background:rgba(10,37,64,.5);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px}
+#ov.on{display:flex}
+.modal{background:#fff;border-top:4px solid var(--b);border-radius:26px;padding:24px;width:100%;max-width:440px;max-height:88vh;overflow:auto}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.cat{border:2px solid rgba(0,122,255,.15);background:#fff;border-radius:12px;padding:10px 4px;font-size:.74rem;font-weight:600;color:var(--d);cursor:pointer;min-height:66px}
+.cat.on{border-color:var(--b);color:var(--b);background:#E8F0FE}
+.cat b{display:block;font-size:1.25rem;margin-bottom:3px}
+footer{text-align:center;padding:30px 20px;color:#8E9BAA;font-size:.8rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">JARVIS <span>OS</span></div>
+  <nav>
+    <a href="#mem">Memory</a><a href="#mkt">Markets</a><a href="#" onclick="ovOn();return false">+ Add</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>JarvisOS</h1>
+  <p class="sub">Apple blue AI ecosystem — memory, markets, modules.</p>
+  <div class="orb"></div>
+  <input id="ask" placeholder="Ask Jarvis: Remember… / Show memory / Watchlist" onkeydown="if(event.key==='Enter'){ai(this.value);this.value=''}">
+  <div id="bubble"></div><br>
+  <button class="btn" onclick="ovOn()">➕ Add Compartment</button>
+</div>
+
+<div class="wrap">
+
+<section id="mem">
+  <h2><em>🧠 Memory</em> — Jarvis knows you</h2>
+  <p class="note">Editable and private. Only what you approve.</p>
+  <div class="grid" id="memGrid">
+    <div class="card"><h4>Profile</h4><p>Builds AI ecosystems; business, stocks, strong visual design taste.</p><div class="tag">Profile</div><div class="row"><button class="s" onclick="ed(this)">Edit</button><button class="s red" onclick="del(this)">Delete</button></div></div>
+    <div class="card"><h4>Business Goal</h4><p>Launch JarvisOS website-first, then mobile, then broker APIs.</p><div class="tag">Goal</div><div class="row"><button class="s" onclick="ed(this)">Edit</button><button class="s red" onclick="del(this)">Delete</button></div></div>
+    <div class="card"><h4>Preferences</h4><p>Apple blue, glass UI, infographics, space visuals.</p><div class="tag">Prefs</div><div class="row"><button class="s" onclick="ed(this)">Edit</button><button class="s red" onclick="del(this)">Delete</button></div></div>
+    <div class="card"><h4>Broker Plan</h4><p>Paper only now; real brokerage later with explicit approval.</p><div class="tag">Plan</div><div class="row"><button class="s" onclick="ed(this)">Edit</button><button class="s red" onclick="del(this)">Delete</button></div></div>
+  </div>
+  <div class="row"><button class="s" onclick="addMem('New remembered fact.','Manual')">+ Remember fact</button><button class="s red" onclick="wipe()">Clear all</button></div>
+</section>
+
+<section id="mkt">
+  <h2><em>📈 Markets</em> — research &amp; paper only</h2>
+  <p class="note">Sample data. Swap in a market API or broker feed later.</p>
+  <div class="grid">
+    <div class="card"><div class="tick">AAPL</div><div class="px">$189.42</div><div class="chg">+1.24% • watchlist</div><div class="bar"><div class="fill" style="width:72%"></div></div></div>
+    <div class="card"><div class="tick">TSLA</div><div class="px">$242.10</div><div class="chg">−0.45% • monitor</div><div class="bar"><div class="fill" style="width:55%"></div></div></div>
+    <div class="card"><div class="tick">NVDA</div><div class="px">$875.32</div><div class="chg">+3.10% • growth</div><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h4>Paper Trade Log</h4>
+    <input class="fld" id="tk" value="AAPL" placeholder="Ticker">
+    <input class="fld" id="qt" type="number" value="10" placeholder="Shares">
+    <button class="go" onclick="trade()">Log Paper Trade</button>
+    <div id="log" style="margin-top:10px;font-size:.85rem;color:#2E8B57"></div>
+  </div>
+  <div class="warn"><b>⚠ Not financial advice.</b> Simulated only — no real orders. Any future brokerage connection should require your explicit confirmation for every trade.</div>
+</section>
+
+<section>
+  <h2><em>📊 Overview</em></h2>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><p>Portfolio Growth</p><h4 style="font-size:1.5rem">72%</h4><div class="bar"><div class="fill" style="width:72%"></div></div></div>
+    <div class="card"><p>Goals Done</p><h4 style="font-size:1.5rem">58%</h4><div class="bar"><div class="fill" style="width:58%"></div></div></div>
+    <div class="card"><p>Tasks</p><h4 style="font-size:1.5rem">90%</h4><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><em>🚀 Space Feed</em></h2>
+  <div class="card" style="margin-top:12px"><div class="vid"><iframe src="https://www.youtube.com/embed/videoseries?list=UULA_DiR1FfKNvjuUpBHmylQ" allowfullscreen title="Space feed"></iframe></div></div>
+</section>
+
+<section>
+  <h2><em>🧩 Your Modules</em></h2>
+  <p class="note">Built by you with the wizard.</p>
+  <div class="grid" id="modGrid"></div>
+</section>
+
+</div>
+
+<div id="ov" onclick="if(event.target===this)ovOff()">
+  <div class="modal">
+    <h2 style="font-size:1.15rem">Create Compartment</h2>
+    <p class="note">Pick a category, name it, done.</p>
+    <div class="cats" id="cats">
+      <button class="cat on" data-c="Real Estate" data-e="🏠" onclick="pick(this)"><b>🏠</b>Real Estate</button>
+      <button class="cat" data-c="Crypto" data-e="₿" onclick="pick(this)"><b>₿</b>Crypto</button>
+      <button class="cat" data-c="Fitness" data-e="💪" onclick="pick(this)"><b>💪</b>Fitness</button>
+      <button class="cat" data-c="Education" data-e="📚" onclick="pick(this)"><b>📚</b>Education</button>
+      <button class="cat" data-c="Creative" data-e="🎨" onclick="pick(this)"><b>🎨</b>Creative</button>
+      <button class="cat" data-c="Health" data-e="🩺" onclick="pick(this)"><b>🩺</b>Health</button>
+      <button class="cat" data-c="E-commerce" data-e="🛒" onclick="pick(this)"><b>🛒</b>E-com</button>
+      <button class="cat" data-c="Travel" data-e="✈️" onclick="pick(this)"><b>✈️</b>Travel</button>
+      <button class="cat" data-c="Custom" data-e="📦" onclick="pick(this)"><b>📦</b>Custom</button>
+    </div>
+    <input class="fld" id="mName" value="Real Estate" placeholder="Name">
+    <input class="fld" id="mPurp" value="Track properties, rents, listings." placeholder="Purpose">
+    <button class="go" onclick="makeMod()">Create</button>
+    <button class="s" style="width:100%;margin-top:9px" onclick="ovOff()">Cancel</button>
+  </div>
+</div>
+
+<footer>JarvisOS • Apple Blue • saves to your device • Add to Home Screen</footer>
+
+<script>
+const $=s=>document.querySelector(s), esc=t=>{const d=document.createElement('div');d.innerText=t;return d.innerHTML};
+let cat='Real Estate', emo='🏠';
+
+/* ---------- storage ---------- */
+function save(){
+  localStorage.setItem('jv_mem',$('#memGrid').innerHTML);
+  localStorage.setItem('jv_mod',$('#modGrid').innerHTML);
+}
+function load(){
+  const m=localStorage.getItem('jv_mem'), d=localStorage.getItem('jv_mod');
+  if(m)$('#memGrid').innerHTML=m;
+  if(d)$('#modGrid').innerHTML=d;
+}
+load();
+
+/* ---------- memory ---------- */
+function addMem(text,tag){
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML='<h4>'+esc(text.slice(0,22))+'</h4><p>'+esc(text)+'</p><div class="tag">'+esc(tag)+'</div><div class="row"><button class="s" onclick="ed(this)">Edit</button><button class="s red" onclick="del(this)">Delete</button></div>';
+  $('#memGrid').appendChild(c);save();
+}
+function ed(b){const p=b.closest('.card').querySelector('p');const v=prompt('Edit memory:',p.innerText);if(v!==null){p.innerText=v;save()}}
+function del(b){if(confirm('Forget this?')){b.closest('.card').remove();save()}}
+function wipe(){if(confirm('Delete ALL memories?')){$('#memGrid').innerHTML='';save()}}
+
+/* ---------- markets ---------- */
+function trade(){
+  const t=$('#tk').value||'STOCK', q=$('#qt').value||'0';
+  $('#log').innerHTML+='<div>📄 Paper: <b>'+esc(t.toUpperCase())+'</b> × '+esc(q)+' shares (simulated, not executed)</div>';
+}
+
+/* ---------- wizard ---------- */
+function ovOn(){$('#ov').classList.add('on');document.body.style.overflow='hidden'}
+function ovOff(){$('#ov').classList.remove('on');document.body.style.overflow=''}
+function pick(b){
+  document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');cat=b.dataset.c;emo=b.dataset.e;
+  $('#mName').value=cat;$('#mPurp').value='Track '+cat.toLowerCase()+' data and goals.';
+}
+function makeMod(){
+  const n=$('#mName').value.trim()||cat, p=$('#mPurp').value.trim()||'New compartment.';
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML='<h4>'+emo+' '+esc(n)+'</h4><p>'+esc(p)+'</p><div class="notes" contenteditable="true" onblur="save()">✏️ Notes, tasks, links…</div><div class="row"><button class="s red" onclick="this.closest(\'.card\').remove();save()">Delete</button></div>';
+  $('#modGrid').appendChild(c);save();ovOff();
+}
+
+/* ---------- assistant ---------- */
+function ai(raw){
+  if(!raw.trim())return;
+  const q=raw.toLowerCase(), b=$('#bubble');b.style.display='block';
+  let out='<b>You:</b> '+esc(raw)+'<br>';
+  if(q.startsWith('remember')){
+    const t=raw.replace(/^remember( that)?/i,'').trim()||'New note';
+    addMem(t,'AI'); out+='✅ Saved to memory: <b>'+esc(t)+'</b>';
+    setTimeout(()=>$('#mem').scrollIntoView({behavior:'smooth'}),350);
+  } else if(/forget|delete|remove/.test(q)){
+    const kw=raw.replace(/.*?(forget|delete|remove)/i,'').trim().toLowerCase();
+    let hit=0;
+    document.querySelectorAll('#memGrid .card').forEach(c=>{if(c.innerText.toLowerCase().includes(kw)&&kw){c.remove();hit++}});
+    save(); out+= hit? '🗑 Removed '+hit+' memory item(s) matching “'+esc(kw)+'”.' : '⚠ No memory matched “'+esc(kw)+'”.';
+  } else if(/memory|know about me|profile/.test(q)){
+    $('#mem').scrollIntoView({behavior:'smooth'});
+    out+='📂 Opened Memory — '+document.querySelectorAll('#memGrid .card').length+' items stored.';
+  } else if(/stock|market|watchlist|trade|ticker/.test(q)){
+    $('#mkt').scrollIntoView({behavior:'smooth'});
+    out+='📈 Opened Markets. Research and paper trading only.';
+  } else if(/add|new/.test(q)&&/module|compartment/.test(q)){
+    ovOn(); out+='➕ Wizard opened.';
+  } else {
+    out+='💡 Try: <b>Remember …</b> · <b>Show memory</b> · <b>Forget …</b> · <b>Watchlist</b> · <b>Add compartment</b>';
+  }
+  b.innerHTML=out;
+}
+</script>
+</body>
+</html>
